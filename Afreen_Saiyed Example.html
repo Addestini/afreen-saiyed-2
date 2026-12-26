@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Learn Digital Skills — Connect on WhatsApp</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<!-- Meta Pixel -->
+<script>
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '2709317709538166'); // replace with your Meta Pixel ID
+fbq('track', 'PageView');
+</script>
+<!-- End Meta Pixel -->
+
+<style>
+  :root{
+    --purple:#7A5212;
+    --magenta:#A8721A;
+    --orange:#FF9142;
+    --gold:#FFC65C;
+    --cream:#FFF9F0;
+    --cream-2:#FBEFDD;
+    --ink:#2B1B3D;
+    --muted:#8A7E96;
+    --whatsapp:#25D366;
+    --whatsapp-dark:#1DA851;
+    --danger:#C0453A;
+    --line:rgba(43,27,61,0.10);
+  }
+
+  *{box-sizing:border-box;}
+  html,body{
+    margin:0;
+    padding:0;
+    width:100%;
+    overflow-x:hidden;
+  }
+
+  body{
+    position:relative;
+    overflow-x:hidden;
+    background:linear-gradient(165deg, #0B0B0F 0%, #17130D 55%, #2A1F0A 100%);
+    font-family:'Manrope', sans-serif;
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    padding-bottom:env(safe-area-inset-bottom, 0px);
+  }
+
+  body::before,
+  body::after{
+    content:"";
+    position:absolute;
+    border-radius:50%;
+    filter:blur(60px);
+    z-index:0;
+    pointer-events:none;
+  }
+  body::before{
+    width:280px;height:280px;
+    top:-60px; left:-40px;
+    background:rgba(255,198,92,0.22);
+  }
+  body::after{
+    width:320px;height:320px;
+    top:180px; right:-40px;
+    background:rgba(184,134,11,0.25);
+  }
+
+  .page{
+    position:relative;
+    z-index:1;
+    width:100%;
+    max-width:460px;
+    padding:52px 20px 0;
+  }
+
+  h1{
+    font-family:'Fraunces', serif;
+    font-weight:600;
+    font-size:36px;
+    line-height:1.2;
+    text-align:center;
+    color:#FFFFFF;
+    margin:0 0 14px;
+    letter-spacing:-0.01em;
+    text-shadow:0 2px 20px rgba(255,198,92,0.25);
+  }
+
+  .tagline{
+    text-align:center;
+    font-size:15px;
+    font-weight:700;
+    color:var(--gold);
+    margin:0 0 22px;
+  }
+
+  /* ---- Photo ---- */
+  .photo{
+    display:block;
+    width:100%;
+    height:auto;
+    aspect-ratio:962/569;
+    object-fit:cover;
+    object-position:50% 1%;
+    margin-top:6px;
+    border-radius:24px;
+    border:2px solid rgba(255,255,255,0.55);
+    box-shadow:0 24px 60px -18px rgba(43,27,61,0.55);
+  }
+
+  .content-card{
+    position:relative;
+    background:var(--cream);
+    border-radius:28px;
+    margin:28px 0 0;
+    padding:36px 22px calc(48px + env(safe-area-inset-bottom, 0px));
+    box-shadow:0 20px 44px -24px rgba(43,27,61,0.45);
+  }
+
+  .bio{
+    font-size:15.5px;
+    line-height:1.65;
+    color:var(--ink);
+    text-align:center;
+    margin:0 0 26px;
+  }
+
+  .bio strong{
+    color:var(--magenta);
+  }
+
+  .cta-eyebrow{
+    text-align:center;
+    font-size:13px;
+    font-weight:700;
+    color:var(--magenta);
+    margin:0 0 6px;
+  }
+
+  .cta-heading{
+    font-family:'Fraunces', serif;
+    font-weight:600;
+    font-size:22px;
+    text-align:center;
+    color:var(--ink);
+    margin:0 0 10px;
+  }
+
+  .cta-text{
+    text-align:center;
+    font-size:14.5px;
+    line-height:1.6;
+    color:var(--ink);
+    margin:0;
+  }
+
+  .copyright{
+    text-align:center;
+    font-size:11.5px;
+    color:rgba(255,255,255,0.75);
+    margin-top:20px;
+    padding-bottom:12px;
+  }
+
+  .disclaimer{
+    text-align:center;
+    font-size:11.5px;
+    line-height:1.6;
+    color:rgba(255,255,255,0.75);
+    margin:0;
+    padding:0 6px calc(80px + env(safe-area-inset-bottom, 0px));
+  }
+  .disclaimer strong{color:#FFFFFF;}
+
+  button{
+    margin-top:6px;
+    border:none;
+    border-radius:14px;
+    padding:16px 18px;
+    font-family:'Manrope', sans-serif;
+    font-size:16px;
+    font-weight:800;
+    color:#0B2116;
+    background:linear-gradient(180deg, #2CE07B 0%, var(--whatsapp) 100%);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:10px;
+    cursor:pointer;
+    box-shadow:0 14px 30px -12px rgba(37,211,102,0.6);
+    transition:transform .15s ease, box-shadow .2s ease;
+  }
+
+  button:hover{
+    box-shadow:0 18px 34px -10px rgba(37,211,102,0.8);
+  }
+
+  button:active{
+    transform:scale(0.98);
+  }
+
+  button svg{width:20px;height:20px;flex:none;}
+
+  .footnote{
+    text-align:center;
+    font-size:12.5px;
+    color:var(--muted);
+    margin-top:18px;
+    padding-top:16px;
+    border-top:1px solid var(--line);
+    line-height:1.5;
+  }
+
+  .footnote a{
+    color:var(--purple);
+    font-weight:700;
+    text-decoration:underline;
+  }
+
+  .modal-backdrop{
+    display:none;
+    position:fixed;
+    inset:0;
+    background:rgba(43,27,61,0.55);
+    z-index:10;
+    align-items:flex-end;
+    justify-content:center;
+  }
+
+  .modal-backdrop.open{
+    display:flex;
+  }
+
+  .modal{
+    background:var(--cream);
+    width:100%;
+    max-width:460px;
+    max-height:80vh;
+    overflow-y:auto;
+    border-radius:22px 22px 0 0;
+    padding:26px 22px 30px;
+  }
+
+  .modal h2{
+    font-family:'Fraunces', serif;
+    font-size:21px;
+    color:var(--ink);
+    margin:0 0 14px;
+  }
+
+  .modal p{
+    font-size:14px;
+    line-height:1.6;
+    color:var(--ink);
+    margin:0 0 12px;
+  }
+
+  .modal-close{
+    display:block;
+    margin:18px auto 0;
+    background:var(--purple);
+    color:#FFFFFF;
+    border:none;
+    border-radius:12px;
+    padding:12px 20px;
+    font-family:'Manrope', sans-serif;
+    font-size:14.5px;
+    font-weight:700;
+    cursor:pointer;
+  }
+
+  /* Small round button at the bottom-right: WhatsApp icon, opens WhatsApp */
+  .wa-float{
+    position:fixed;
+    right:16px;
+    bottom:calc(18px + env(safe-area-inset-bottom, 0px));
+    z-index:20;
+    width:60px;
+    height:60px;
+    margin:0;
+    padding:0;
+    border-radius:50%;
+    border:2px solid rgba(255,255,255,0.9);
+    background:linear-gradient(180deg, #2CE07B 0%, var(--whatsapp) 100%);
+    color:#FFFFFF;
+    box-shadow:0 10px 24px -8px rgba(37,211,102,0.8), 0 2px 6px rgba(0,0,0,0.35);
+    animation:gentle-shake 1.4s ease-in-out infinite;
+    -webkit-tap-highlight-color:transparent;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    text-decoration:none;
+    cursor:pointer;
+  }
+
+  .wa-float svg{width:32px;height:32px;fill:currentColor;}
+
+  @keyframes gentle-shake{
+    0%, 100%{transform:translateX(0);}
+    25%{transform:translateX(-3px);}
+    50%{transform:translateX(0);}
+    75%{transform:translateX(3px);}
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    .wa-float{animation:none;}
+    *{transition:none !important;}
+  }
+</style>
+</head>
+<body>
+
+<div class="page">
+
+  <h1>Learn Digital Skills</h1>
+  <p class="tagline">Learn &bull; Practice &bull; Grow &mdash; right from your mobile</p>
+
+  <img class="photo" alt="Afreen Saiyed" width="962" height="569" src="https://res.cloudinary.com/ch0ooyne/image/upload/f_auto,q_auto/WhatsApp_Image_2026-08-21_at_16.00.29.jpeg">
+
+  <div class="content-card">
+
+    <p class="bio">Assalamu Alaikum, I'm <strong>Afreen Saiyed</strong>. I teach digital skills that you can learn and practice using just your mobile phone. Alhamdulillah, anyone can start learning from anywhere.</p>
+
+    <p class="cta-eyebrow">Bismillah &mdash;</p>
+    <h2 class="cta-heading">Start Today</h2>
+    <p class="cta-text">Take the first step. Message me on WhatsApp &mdash; I'll personally guide you.</p>
+
+    <div class="footnote">We respect your privacy. <a href="#" id="privacy-link">Privacy Policy</a></div>
+
+  </div>
+
+  <div class="copyright">&copy; Copyright Afreen Saiyed 2026. All Rights Reserved.</div>
+  <div class="disclaimer"><strong>Disclaimer : </strong>This is an educational skill-training program, not a job offer or income opportunity. We do not guarantee any earnings. Any results shared on this page are individual experiences and are not typical. Your results depend on your own effort, skills and market conditions.
+This site is not a part of the Facebook or Instagram website or Meta Platforms, Inc. and is not endorsed by Meta in any way.</div>
+
+</div>
+
+<div class="modal-backdrop" id="privacy-modal">
+  <div class="modal">
+    <h2>Privacy Policy</h2>
+    <p>We don't collect any personal details on this page.</p>
+    <p>This page uses the Meta Pixel to measure how our ads are performing. It does not sell or share your details with unrelated third parties.</p>
+    <p>Have questions about your data? Message us directly on WhatsApp and we'll help.</p>
+    <button class="modal-close" id="privacy-close">Close</button>
+  </div>
+</div>
+
+<!-- Round button, bottom-right: WhatsApp icon, opens WhatsApp -->
+<a class="wa-float" id="wa-float" href="https://wa.me/919712282871" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+</a>
+
+<script>
+  try { if ('scrollRestoration' in history) history.scrollRestoration = 'manual'; window.scrollTo(0, 0); } catch (e) {}
+  // ---- SETTINGS ----
+  const WHATSAPP_NUMBER = "919712282871"; // country code + number, no + or spaces
+  // ------------------
+
+  // WhatsApp button: a real link (works inside Facebook/Instagram browsers too)
+  var cleanNumber = String(WHATSAPP_NUMBER).replace(/\D/g, '');
+  ['wa-float'].forEach(function(id){
+    var link = document.getElementById(id);
+    link.href = 'https://wa.me/' + cleanNumber;
+    link.addEventListener('click', function(){
+      if (typeof fbq === 'function') fbq('track', 'Lead');
+    });
+  });
+
+  const privacyLink = document.getElementById('privacy-link');
+  const privacyModal = document.getElementById('privacy-modal');
+  const privacyClose = document.getElementById('privacy-close');
+
+  privacyLink.addEventListener('click', function(e){
+    e.preventDefault();
+    privacyModal.classList.add('open');
+  });
+  privacyClose.addEventListener('click', function(){
+    privacyModal.classList.remove('open');
+  });
+  privacyModal.addEventListener('click', function(e){
+    if (e.target === privacyModal) privacyModal.classList.remove('open');
+  });
+</script>
+
+</body>
+</html>
